@@ -89,7 +89,6 @@ cd build
 ctest --output-on-failure
 
 cd ..
-# Full suite (native + Docker + ROS2)
 ./scripts/run_full_tests.sh
 
 # Virtual serial tests (requires socat)
@@ -151,7 +150,7 @@ Run `./scripts/<script>.sh --help` for options.
 ```cmake
 include(FetchContent)
 FetchContent_Declare(threaded_serial
-  GIT_REPOSITORY https://github.com/your-org/threaded_serial.git
+  GIT_REPOSITORY https://github.com/vinn-ie/threaded_serial.git
   GIT_TAG main)
 FetchContent_MakeAvailable(threaded_serial)
 target_link_libraries(your_target PRIVATE threaded_serial)
