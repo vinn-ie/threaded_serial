@@ -1,0 +1,8 @@
+add_executable(simple_example simple_example.cpp)
+target_link_libraries(simple_example PRIVATE threaded_serial)
+
+add_executable(echo_example echo_example.cpp)
+target_link_libraries(echo_example PRIVATE threaded_serial)
+
+add_executable(ftdi_example ftdi_example.cpp)
+target_link_libraries(ftdi_example PRIVATE threaded_serial)
