@@ -7,6 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(BUILD_EXAMPLES "Build example applications" OFF)
 option(BUILD_TESTS "Build test suite" OFF)
+option(BUILD_PYTHON_BINDINGS "Build Python bindings using pybind11" OFF)
 
 # Enable testing early so CTest finds our tests
 if(BUILD_TESTS)
@@ -127,4 +128,9 @@ endif()
 # Tests
 if(BUILD_TESTS)
   add_subdirectory(tests)
+endif()
+
+# Python bindings
+if(BUILD_PYTHON_BINDINGS)
+  add_subdirectory(python)
 endif()

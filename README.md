@@ -110,6 +110,9 @@ Run `./scripts/<script>.sh --help` for options.
 ./build/examples/simple_example /dev/ttyUSB0 115200
 ./build/examples/echo_example /dev/ttyUSB0 115200
 ./build/examples/ftdi_example /dev/ttyUSB0 /dev/ttyUSB1
+
+# Create virtual serial ports with socat
+ socat -d -d pty,raw,echo=0 pty,raw,echo=0
 ```
 
 ## API
@@ -156,9 +159,50 @@ FetchContent_MakeAvailable(threaded_serial)
 target_link_libraries(your_target PRIVATE threaded_serial)
 ```
 
+## Python Bindings
+
+Full Python bindings are available with identical API:
+
+```python
+from threaded_serial import ThreadedSerial, ThreadedSerialConfig
+
+config = ThreadedSerialConfig.simple("/dev/ttyUSB0", 115200)
+
+with ThreadedSerial(config) as serial:
+    serial.set_data_received_callback(lambda data: print(f"Received: {data}"))
+    serial.write(b"Hello\n")
+```
+
+### Install Python Bindings
+
+```bash
+cd python
+pip install pybind11
+pip install .
+```
+
+### Run Python Examples
+
+```bash
+cd python
+./scripts/run_python_examples.sh                      # Run simple_example.py with virtual ports
+./scripts/run_python_examples.sh echo_example.py      # Run echo example
+./scripts/run_python_examples.sh --list               # List available examples
+```
+
+### Run Python Tests
+
+```bash
+cd python
+./scripts/run_python_tests.sh -v
+```
+
+See [python/README.md](python/README.md) for complete Python documentation.
+
 ## Dependencies
 
 - **wjwwood/serial**: Fetched automatically (pinned commit), built without catkin
 - **GoogleTest**: For tests only (fetched automatically)
+- **pybind11**: For Python bindings only
 
 

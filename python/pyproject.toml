@@ -1,0 +1,54 @@
+[build-system]
+requires = ["scikit-build-core>=0.5", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "threaded-serial"
+version = "1.0.0"
+description = "Python bindings for ThreadedSerial - a high-performance threaded serial communication library"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Vincent Free"}
+]
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Hardware",
+    "Topic :: Communications",
+]
+keywords = ["serial", "uart", "communication", "threading", "embedded"]
+
+[project.urls]
+Homepage = "https://github.com/vincentfree/threaded_serial"
+Repository = "https://github.com/vincentfree/threaded_serial"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.scikit-build]
+cmake.build-type = "Release"
+cmake.source-dir = ".."
+cmake.targets = ["threaded_serial_py"]
+wheel.packages = ["threaded_serial"]
+sdist.include = [
+    "../CMakeLists.txt",
+    "../include/**",
+    "../src/**",
+    "../cmake/**",
+]
+
+[tool.scikit-build.cmake.define]
+BUILD_EXAMPLES = "OFF"
+BUILD_TESTS = "OFF"
